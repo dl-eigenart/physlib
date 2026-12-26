@@ -20,7 +20,7 @@ describe the same system.
 
 ## ii. Key results
 
-- `HamiltonianQuantumEquiv` : a unitary bijection intertwining two Hamiltonians.
+- `Hamiltonian.Equiv` : a unitary bijection intertwining two Hamiltonians.
 
 ## iii. Table of contents
 
@@ -55,7 +55,7 @@ variable? {HS₁ HS₂ HS₃ : Type*} [QuantumHilbertSpace HS₁] [QuantumHilber
 
 /-- A linear isometry equivalence `e : HS₁ ≃ₗᵢ[ℂ] HS₂` between Hilbert spaces with Hamiltonians
 `H₁` and `H₂` satisfying `e ∘ H₁ ∘ e.symm = H₂`. -/
-structure HamiltonianQuantumEquiv (H₁ : Hamiltonian HS₁) (H₂ : Hamiltonian HS₂) where
+structure Hamiltonian.Equiv (H₁ : Hamiltonian HS₁) (H₂ : Hamiltonian HS₂) where
   /-- The unitary bijection between the Hilbert spaces. -/
   toLinearIsometryEquiv : HS₁ ≃ₗᵢ[ℂ] HS₂
   /-- The bijection maps the domain of the first Hamiltonian onto that of the second. -/
@@ -64,7 +64,7 @@ structure HamiltonianQuantumEquiv (H₁ : Hamiltonian HS₁) (H₂ : Hamiltonian
   map_hamiltonian : ∀ ψ : H₁.op.domain,
     toLinearIsometryEquiv (H₁.op ψ) = H₂.op ⟨toLinearIsometryEquiv ψ, by simp [← map_domain]⟩
 
-namespace HamiltonianQuantumEquiv
+namespace Hamiltonian.Equiv
 
 /-!
 
@@ -74,27 +74,27 @@ namespace HamiltonianQuantumEquiv
 
 variable {H₁ : Hamiltonian HS₁} {H₂ : Hamiltonian HS₂} {H₃ : Hamiltonian HS₃}
 
-/-- The identity is a `HamiltonianQuantumEquiv`. -/
-def refl (H : Hamiltonian HS₁) : HamiltonianQuantumEquiv H H where
+/-- The identity is a `Hamiltonian.Equiv`. -/
+def refl (H : Hamiltonian HS₁) : Hamiltonian.Equiv H H where
   toLinearIsometryEquiv := LinearIsometryEquiv.refl _ _
   map_domain := by ext; simp [LinearIsometryEquiv.refl]
   map_hamiltonian := by simp
 
-/-- The inverse of a `HamiltonianQuantumEquiv`. -/
-def symm (E : HamiltonianQuantumEquiv H₁ H₂) : HamiltonianQuantumEquiv H₂ H₁ where
+/-- The inverse of a `Hamiltonian.Equiv`. -/
+def symm (E : Hamiltonian.Equiv H₁ H₂) : Hamiltonian.Equiv H₂ H₁ where
   toLinearIsometryEquiv := E.toLinearIsometryEquiv.symm
   map_domain := by ext; simp [← E.map_domain]
   map_hamiltonian := fun ψ₂ ↦ by
     apply E.toLinearIsometryEquiv.symm_apply_eq.mpr
     simp [E.map_hamiltonian ⟨E.toLinearIsometryEquiv.symm ψ₂, by simpa [← E.map_domain] using ψ₂.2⟩]
 
-/-- The composition of two `HamiltonianQuantumEquiv`s. -/
-def trans (E₁ : HamiltonianQuantumEquiv H₁ H₂) (E₂ : HamiltonianQuantumEquiv H₂ H₃) :
-    HamiltonianQuantumEquiv H₁ H₃ where
+/-- The composition of two `Hamiltonian.Equiv`s. -/
+def trans (E₁ : Hamiltonian.Equiv H₁ H₂) (E₂ : Hamiltonian.Equiv H₂ H₃) :
+    Hamiltonian.Equiv H₁ H₃ where
   toLinearIsometryEquiv := E₁.toLinearIsometryEquiv.trans E₂.toLinearIsometryEquiv
   map_domain := by ext; simp [← E₁.map_domain, ← E₂.map_domain]
   map_hamiltonian := by simp_all [E₁.map_hamiltonian, E₂.map_hamiltonian]
 
-end HamiltonianQuantumEquiv
+end Hamiltonian.Equiv
 
 end QuantumMechanics
